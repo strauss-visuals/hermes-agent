@@ -17,6 +17,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Requalify the current default branch if its push run was not created.
+  workflow_dispatch:
   workflow_call:
     inputs:
       commit:
