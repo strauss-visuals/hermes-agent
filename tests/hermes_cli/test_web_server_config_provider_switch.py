@@ -1,5 +1,21 @@
 """Provider-switch regression tests for dashboard configuration."""
 
+import pytest
+
+
+@pytest.fixture(autouse=True)
+def _stub_model_catalog_metadata(monkeypatch):
+    """Keep provider-switch regressions offline after validation succeeds."""
+    monkeypatch.setattr(
+        "hermes_cli.model_switch.get_model_capabilities",
+        lambda *_args, **_kwargs: None,
+    )
+    monkeypatch.setattr(
+        "hermes_cli.model_switch.get_model_info",
+        lambda *_args, **_kwargs: None,
+    )
+
+
 class TestDenormalizeProviderSwitch:
     """The flat Config-page Model field carries no provider info. When the
     model string changes to one served by a different provider, the saved
