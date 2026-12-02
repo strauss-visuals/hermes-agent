@@ -123,6 +123,7 @@ CONTROLLER_REFERENCES = (
     ("key: visual-baselines-${{ github.ref_name }}", "restores main's baselines and never writes them for a stable run"),
     ("inputs.ref == github.sha", "saves candidates only for the triggering commit, so a stable claim never writes"),
     ("inputs.channel-build != '' && inputs.controller-sha", "smoke tests the staged artifact with the dispatched ref's scripts"),
+    ("github.repository == 'strauss-visuals/hermes-agent' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'", "permits only a main-branch manual standalone Docker qualification on the fork; publish jobs remain push-gated"),
 )
 FALLBACK = re.compile(r"inputs\.(commit|ref|sha) \|\|")
 REFERENCE = re.compile(r"GITHUB_SHA|github\.sha|github\.ref_name|github\.ref\b|GITHUB_REF")
