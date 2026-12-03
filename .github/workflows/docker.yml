@@ -17,6 +17,8 @@ on:
   pull_request:
   push:
     branches: [main]
+  # Requalify the current default branch if its push run was not created.
+  workflow_dispatch:
   workflow_call:
     inputs:
       commit:
@@ -145,7 +147,10 @@ jobs:
     needs: [mode, detect]
     if: >-
       !cancelled() && needs.mode.result == 'success' &&
-      ((needs.mode.outputs.release != 'true' && github.repository == 'NousResearch/hermes-agent' && needs.detect.outputs.build == 'true') || needs.mode.outputs.phase == 'test')
+      ((needs.mode.outputs.release != 'true' &&
+        (github.repository == 'NousResearch/hermes-agent' ||
+         (github.repository == 'strauss-visuals/hermes-agent' && github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main')) &&
+        needs.detect.outputs.build == 'true') || needs.mode.outputs.phase == 'test')
     strategy:
       fail-fast: false
       matrix:
